@@ -1,0 +1,51 @@
+CBSE Study Hub - How to Use
+
+1) Setup (.env.local)
+- NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+- NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon>
+- SUPABASE_SERVICE_ROLE_KEY=<service-role>  (server only)
+- ADMIN_EMAIL=your.email@example.com
+Restart dev after changes.
+
+2) Database
+- In Supabase SQL Editor, run the SQL in supabase/schema.sql
+- Optional seeds at bottom can add a sample subject/chapter
+
+3) Run locally
+- Use Command Prompt: cmd /c npm run dev
+- Then open http://localhost:3000
+
+4) Navigation
+- Subjects: /subjects → Subject → Chapter
+- Chapter page shows Objectives, Key points, Questions, and a Download PDF button (if set)
+- Back links: Chapter → Subject → Subjects
+
+5) Auth & Profile
+- Sign in: /auth (Email/Password + Google if enabled)
+- Header updates to show Profile/Logout when signed in
+- Profile: /profile shows your email, bookmarks, and progress
+
+6) Bookmarks & Progress
+- On a chapter page:
+  - Bookmark: adds/removes a bookmark for you
+  - Progress: set Not started / In progress / Completed
+
+7) Admin (restricted)
+- Only ADMIN_EMAIL can access /admin
+- From /admin you can:
+  - Inline Edit Chapter (update title/objectives/key points/questions)
+  - Bulk Create Chapters (enter subject_id and one title per line)
+  - PDF Upload: choose chapter_id + PDF to store and attach to chapter (requires Storage bucket: chapters, public)
+
+8) Storage
+- Supabase → Storage → Create bucket "chapters" (Public enabled)
+
+9) Google Sign-In
+- Supabase → Authentication → Providers → Google: enable
+- Add http://localhost:3000 to allowed URLs
+- Set Google Console OAuth redirect to Supabase callback URL provided in Supabase
+
+10) Troubleshooting
+- PowerShell execution policy error: use Command Prompt (cmd) instead
+- Port busy: set PORT=3001 && cmd /c npm run dev → open http://localhost:3001
+- Subjects empty: insert rows in Supabase (subjects, chapters)
